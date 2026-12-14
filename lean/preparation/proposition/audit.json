@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty generator type and coincident endpoints are allowed. For any w, all elements below w lie in the standard parabolic subgroup on the finite support of a reduced word for w.",
+      "clause": "coxeter_system_and_endpoints",
+      "conclusion": "The implication applies to the Bruhat interval of the selected v and w in the supplied system. Its conclusion is a Boolean order on the entire interval.",
+      "definitions": "The simple reflections are indexed by S and their relations are supplied by M. The Coxeter-system structure interprets a list of indices as an ordered group product.",
+      "dependencies": "The argument relies on the standard parabolic subgroup theorem and the Bruhat subword criterion. They preserve reducedness, equality of positional products, and the interval order on restriction to the support of w.",
+      "hypotheses": "The source starts with a Coxeter system and comparable endpoints. The clauses below check how bruhatLE introduces comparability and how the source's magic-word hypothesis is imposed.",
+      "nonvacuity": "The rank-one Coxeter group has the pair v = e and w = s, with the unique omission mask for v in the word [s]. The system and endpoint quantifiers therefore admit cases where the hypothesis holds.",
+      "quantifiers": "The binders range over generator types, Coxeter matrices on those types, groups, and Coxeter systems on the indicated groups. The later binders range over every pair of endpoints in that system.",
+      "scope_and_credit": "Elek's Remark 3.4 extends Corollary 3.2 beyond the Weyl setting. The finite-support reduction below accounts for the Lean universe annotations while retaining the full mathematical scope of the extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty mask realizes the identity for the empty word. In a reduced word with an allowed repeated generator, retaining only one occurrence or the other gives distinct masks, even when both products coincide.",
+      "clause": "positional_subwords",
+      "conclusion": "The product equality selects exactly the positional subwords whose value is u. It respects the word's order and continues to distinguish masks that retain the same letters at different positions.",
+      "definitions": "Each true bit retains its indexed simple reflection and each false bit omits it. Omitting the factor is equivalent to multiplying by the identity at that position, so zip and filterMap model Elek's ordered product.",
+      "dependencies": "Coxeter simple reflections are distinct from the identity, so a sequence of identity or original-letter choices determines its mask. Inserting or omitting identity factors leaves the product unchanged.",
+      "hypotheses": "Each mask must have exactly the length of Q before the product test. The selected word may be nonreduced, as in Definition 2.2.",
+      "nonvacuity": "The all-false mask realizes the identity and the all-true mask realizes the full product. In a one-letter word these give its two positional choices.",
+      "quantifiers": "For each word Q and element u, realizes is a predicate on all Boolean lists with length equal to Q. The bits can be selected independently at each position.",
+      "scope_and_credit": "Definition 2.2 on page 3 supplies the positional convention. Counting all of these choices is essential to Elek's Definition 2.3, even though Bruhat comparison can also be stated via reduced subwords.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If v = w, the full mask is unique since any proper retained word is shorter than the reduced length of w. For v = w = e the unique reduced word and its mask are both empty.",
+      "clause": "bruhat_comparison_and_magic_word",
+      "conclusion": "The inputs to the Boolean-interval implication are exactly a comparable pair and one magic expression. Uniqueness concerns the position mask within the chosen expression.",
+      "definitions": "bruhatLE compares u to w by looking for a subword of a reduced expression of w with product u. The deletion condition yields a reduced expression for u by further deleting letters from a retained word.",
+      "dependencies": "The Bruhat subword criterion, together with the Coxeter deletion condition, identifies the comparison used here with strong Bruhat order. Definitions 2.2 and 2.3 identify the unique-mask hypothesis.",
+      "hypotheses": "A separate Bruhat comparison enforces the source domain v ≤ w and also follows by taking the witness from the magic-word hypothesis. The reducedness test applies to the ambient word Q and the product of Q must be w.",
+      "nonvacuity": "For v = e and w a simple reflection, its reduced expression of length one has exactly one identity mask and gives a two-element Bruhat interval.",
+      "quantifiers": "The implication is universal in v and w. Existence binds a reduced word Q for w, and unique existence binds a mask for v after Q has been chosen.",
+      "scope_and_credit": "Corollary 3.2 provides the Weyl-group implication in precisely this direction. Remark 3.4 asks about the same implication in the full Coxeter setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton interval take n = 0, since the empty set is the sole subset of Fin 0. For a distinct simple-reflection cover take n = 1.",
+      "clause": "whole_interval_is_boolean",
+      "conclusion": "The bijection both preserves and reflects order. This is exactly an isomorphism of the entire closed Bruhat interval with the Boolean poset of subsets of a finite set.",
+      "definitions": "The subtype contains all elements satisfying both Bruhat inequalities. Finset (Fin n) consists of all subsets of an n-element set, with the Finset subset relation giving inclusion.",
+      "dependencies": "The PDF introduction on page 1 defines a hypercube via Boolean order, and Corollary 3.2 identifies the whole Bruhat interval as the subject of the conclusion.",
+      "hypotheses": "The conclusion uses the same bruhatLE relation throughout and applies to each pair satisfying the preceding comparison and magic-word conditions.",
+      "nonvacuity": "The interval includes both endpoints by Bruhat reflexivity and the assumption of comparability. Both the singleton and the two-element example satisfy the target hypotheses.",
+      "quantifiers": "A finite dimension n and a bijection are chosen for each qualifying interval. The comparison equivalence holds for every pair of elements of that interval.",
+      "scope_and_credit": "The final sentence of Remark 3.4 expresses a preference for a Coxeter-theoretic proof if the implication holds. Both language versions preserve that preference. The truth of the implication is the question formalized here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0adc928c7fd38b780efa6979139261e197d874100c3bb95eea423978d6cd26d",
+  "repository": "lean4human/L4H-20261211-110008-3818-CoxeterMagicWordImpliesHypercube",
+  "reviewer_operation": "site-review-7PFVraR2YZKLMXTa15gUvkuW021JL0r1VFG3UXhfKBs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The forward implication in Remark 3.4 can be affirmed by a proof of the target and denied by a disproof. The latter classically supplies a system and comparable pair with a magic expression and no Boolean order isomorphism of the interval. A fixed reduced magic word Q uses a finite set J of simple reflections. By the Bruhat subword criterion using Q every element below w lies in W_J. Length restricts to W_J, so reductions inside W_J and the subword criterion show that the Bruhat order on those elements is inherited from the ambient group. The subgroup inclusion is injective and preserves the product of every mask in Q, preserving exact uniqueness. A finite generating alphabet presents W_J as a quotient of a countable word set, so this restriction can be represented in Type even for an ambient system in a higher universe. This transports both affirmative instances and counterexamples without changing the interval type up to order isomorphism. The condition about a Coxeter-theoretic argument is stated by Elek as desirable if the implication holds and is retained in both languages. The fixed version provides the geometric Weyl case in Corollary 3.2 and leaves the general implication open in Remark 3.4.",
+  "source_digest": "ba66909d71ebe07073626cfe21407d901652436b9724044f2b32d0f4d4f5eed4",
+  "target_id": "proposition"
+}
