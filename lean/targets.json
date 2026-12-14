@@ -31,8 +31,8 @@
         "locator": "Remark Three dot Four in the first subsection of Section Three, printed page eight.",
         "path": "README.md",
         "prior_credit": "Balázs Elek proved the implication for Weyl groups in Corollary Three dot Two using a geometric argument. In Remark Three dot Four, he asks about the extension to Coxeter groups and seeks a Coxeter-theoretic proof if the extension holds.",
-        "revision": "7798a0e3f96a7e3db65bb885d64bd8d87f21dcc6",
-        "sha256": "ccc6fb69d5b69771671e585db25c740b5e40ae2dac1e90ae230b90c393d4a855"
+        "revision": "ec17300359d077de6445b7d42bb766033d55524c",
+        "sha256": "ba66909d71ebe07073626cfe21407d901652436b9724044f2b32d0f4d4f5eed4"
       },
       "state": "preparing",
       "target_digest": "5c9310f3d93062d6fd100c65a6bdcea15d1018b24eb34b82b0da2f74b2aced92"
