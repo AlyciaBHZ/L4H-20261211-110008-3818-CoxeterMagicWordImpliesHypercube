@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(W,S)$ be any Coxeter system and let $v,w\\in W$ satisfy $v\\le w$ in the strong Bruhat order.",
+      "id": "coxeter_system_and_endpoints",
+      "lean_fragment": "∀ (S : Type) (M : CoxeterMatrix S) (W : Type) [Group W]\n    (cs : CoxeterSystem M W),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positional subword of a reduced expression $Q=(q_1,\\ldots,q_\\ell)$ for $w$ is a sequence $(r_1,\\ldots,r_\\ell)$ obtained by choosing $r_j\\in\\{e,q_j\\}$ independently at each position, where $e$ is the identity.",
+      "id": "positional_subwords",
+      "lean_fragment": "let realizes : List S → W → List Bool → Prop := fun Q u mask =>\n      mask.length = Q.length ∧\n        cs.wordProd ((Q.zip mask).filterMap (fun p => if p.2 then some p.1 else none)) = u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose there exists a reduced expression $Q$ for $w$ with exactly one such sequence having product $r_1\\cdots r_\\ell=v$.",
+      "id": "bruhat_comparison_and_magic_word",
+      "lean_fragment": "let bruhatLE : W → W → Prop := fun u w =>\n      ∃ Q : List S, cs.IsReduced Q ∧ cs.wordProd Q = w ∧\n        ∃ mask : List Bool, realizes Q u mask\n    ∀ v w : W,\n      bruhatLE v w →\n      (∃ Q : List S, cs.IsReduced Q ∧ cs.wordProd Q = w ∧\n        ∃! mask : List Bool, realizes Q v mask) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the full Bruhat interval $[v,w]$ then be a hypercube, meaning order-isomorphic to the subsets of a finite set ordered by inclusion? If so, Elek asks for a Coxeter-theoretic proof.",
+      "id": "whole_interval_is_boolean",
+      "lean_fragment": "∃ n : ℕ,\n        ∃ f : {u : W // bruhatLE v u ∧ bruhatLE u w} ≃ Finset (Fin n),\n          ∀ x y, bruhatLE x.val y.val ↔ f x ⊆ f y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec17300359d077de6445b7d42bb766033d55524c",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses magic words by positional masks and asks whether every resulting closed Bruhat interval is a finite Boolean poset.",
+      "credit": "Balázs Elek formulated the extension question in Remark 3.4 of Hypercube Richardson varieties from magic words, arXiv:2610.22730v1, page 8, and proved the Weyl-group case in Corollary 3.2.",
+      "motivation": "Elek's geometric proof in Corollary 3.2 applies to Weyl groups. Remark 3.4 asks whether the same conclusion follows from the Coxeter-system axioms.",
+      "statement": "Let $(W,S)$ be any Coxeter system and let $v,w\\in W$ satisfy $v\\le w$ in the strong Bruhat order. A positional subword of a reduced expression $Q=(q_1,\\ldots,q_\\ell)$ for $w$ is a sequence $(r_1,\\ldots,r_\\ell)$ obtained by choosing $r_j\\in\\{e,q_j\\}$ independently at each position, where $e$ is the identity. Suppose there exists a reduced expression $Q$ for $w$ with exactly one such sequence having product $r_1\\cdots r_\\ell=v$.\n\nMust the full Bruhat interval $[v,w]$ then be a hypercube, meaning order-isomorphic to the subsets of a finite set ordered by inclusion? If so, Elek asks for a Coxeter-theoretic proof.",
+      "title": "Do magic words force hypercubes in Coxeter groups?"
+    },
+    "zh": {
+      "contribution": "冻结命题用位置掩码表达魔法词的唯一性，并检验满足该条件的整个 Bruhat 闭区间是否与有限布尔偏序集序同构。",
+      "credit": "Balázs Elek 在《Hypercube Richardson varieties from magic words》arXiv:2610.22730v1 第 8 页备注 3.4 提出推广问题，并在推论 3.2 证明 Weyl 群情形。",
+      "motivation": "Elek 在推论 3.2 中用几何方法处理 Weyl 群。备注 3.4 追问同一结论能否推广到任意 Coxeter 系统。",
+      "statement": "设 $(W,S)$ 为任意 Coxeter 系统，且 $v,w\\in W$ 在强 Bruhat 序中满足 $v\\le w$。给定 $w$ 的一个约化表达式 $Q=(q_1,\\ldots,q_\\ell)$，在每个位置独立选取 $r_j\\in\\{e,q_j\\}$，所得序列 $(r_1,\\ldots,r_\\ell)$ 称为一个位置子词，其中 $e$ 是单位元。假设 $w$ 存在一个约化表达式 $Q$，恰有一个位置子词满足 $r_1\\cdots r_\\ell=v$。\n\n整个 Bruhat 区间 $[v,w]$ 是否必为超立方体，即与某个有限集合的全体子集按包含关系构成的偏序集序同构？若结论成立，Elek 希望找到一个 Coxeter 理论证明。",
+      "title": "任意 Coxeter 群中，魔法词是否蕴含超立方体？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-110008-3818-CoxeterMagicWordImpliesHypercube",
+  "review_scope": {
+    "boundary_cases": "The empty word realizes the identity using its unique empty mask. Equal endpoints give a singleton interval and allow n = 0. Repeated letters are distinguished by position even when retained products coincide.",
+    "correspondence": {
+      "conclusion": "The whole closed interval admits a bijection to the subsets of a finite set that preserves and reflects the order.",
+      "correspondence": "A Lean proof affirms the forward implication, and a disproof yields a comparable pair with a magic word and a non-Boolean interval. The author's conditional preference about proof method appears in both manuscript languages.",
+      "definitions": "The ordered product retains the selected positions. Strong Bruhat order is the subword relation for a reduced word of the upper element, using deletion to reduce a retained word when necessary.",
+      "hypotheses": "The endpoints are Bruhat-comparable and some reduced expression of the upper endpoint has exactly one mask evaluating to the lower endpoint.",
+      "reviewer": "site-review-7PFVraR2YZKLMXTa15gUvkuW021JL0r1VFG3UXhfKBs",
+      "scope": "The binders admit arbitrary Coxeter matrices in Type, including systems of infinite rank and groups of infinite order. For arbitrary ambient sizes, the support of a chosen reduced word generates a standard parabolic subgroup of finite rank with an at most countable presentation by words. It has a presentation in Type and carries the same entire interval and all mask equalities for the chosen word.",
+      "source_statement": "Remark 3.4 asks whether Corollary 3.2 is true for Coxeter groups. Definitions 2.2 and 2.3 specify the positional product and its unique realization at the lower endpoint."
+    },
+    "dependencies": "Source dependencies are Elek's Definitions 2.2–2.3, §1.1 and the Corollary 3.2 / Remark 3.4 pair. Mathematical equivalence uses the Bruhat subword criterion, the deletion condition and the standard parabolic subgroup theorem. The Lean inspection is static.",
+    "domains": "Coxeter systems may have infinite rank or infinite group order. Endpoints range over W, the word and its masks are finite lists, and the Boolean lattice uses Fin n with n a natural number.",
+    "nonvacuity": "In a rank-one system the identity-to-simple-reflection pair satisfies comparability and has a magic word of length one. Thus the hypotheses already hold for a pair with distinct endpoints.",
+    "preparer": "site-publication-ec17300359d077de6445b7d42bb766033d55524c",
+    "reviewer": "site-review-7PFVraR2YZKLMXTa15gUvkuW021JL0r1VFG3UXhfKBs",
+    "source_sha256": "ba66909d71ebe07073626cfe21407d901652436b9724044f2b32d0f4d4f5eed4",
+    "target_digest": "5c9310f3d93062d6fd100c65a6bdcea15d1018b24eb34b82b0da2f74b2aced92"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Balázs Elek"
+    ],
+    "locator": "Remark Three dot Four in the first subsection of Section Three, printed page eight.",
+    "path": "README.md",
+    "prior_credit": "Balázs Elek proved the implication for Weyl groups in Corollary Three dot Two using a geometric argument. In Remark Three dot Four, he asks about the extension to Coxeter groups and seeks a Coxeter-theoretic proof if the extension holds.",
+    "revision": "ec17300359d077de6445b7d42bb766033d55524c",
+    "sha256": "ba66909d71ebe07073626cfe21407d901652436b9724044f2b32d0f4d4f5eed4"
+  },
+  "source_digest": "ba66909d71ebe07073626cfe21407d901652436b9724044f2b32d0f4d4f5eed4",
+  "sources": {
+    "README.md": {
+      "sha256": "ba66909d71ebe07073626cfe21407d901652436b9724044f2b32d0f4d4f5eed4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) (M : CoxeterMatrix S) (W : Type) [Group W]\n    (cs : CoxeterSystem M W),\n    let realizes : List S → W → List Bool → Prop := fun Q u mask =>\n      mask.length = Q.length ∧\n        cs.wordProd ((Q.zip mask).filterMap (fun p => if p.2 then some p.1 else none)) = u\n    let bruhatLE : W → W → Prop := fun u w =>\n      ∃ Q : List S, cs.IsReduced Q ∧ cs.wordProd Q = w ∧\n        ∃ mask : List Bool, realizes Q u mask\n    ∀ v w : W,\n      bruhatLE v w →\n      (∃ Q : List S, cs.IsReduced Q ∧ cs.wordProd Q = w ∧\n        ∃! mask : List Bool, realizes Q v mask) →\n      ∃ n : ℕ,\n        ∃ f : {u : W // bruhatLE v u ∧ bruhatLE u w} ≃ Finset (Fin n),\n          ∀ x y, bruhatLE x.val y.val ↔ f x ⊆ f y\n",
+    "state": "preparing",
+    "target_digest": "5c9310f3d93062d6fd100c65a6bdcea15d1018b24eb34b82b0da2f74b2aced92"
+  },
+  "target_id": "proposition"
+}
