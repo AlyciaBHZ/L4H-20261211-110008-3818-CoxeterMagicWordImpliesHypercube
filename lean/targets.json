@@ -24,6 +24,30 @@
           "value": "若推广成立，任意 Coxeter 系统中都可以用具有唯一位置子词的约化表达式来判定相应 Bruhat 区间为布尔格。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word realizes the identity using its unique empty mask. Equal endpoints give a singleton interval and allow n = 0. Repeated letters are distinguished by position even when retained products coincide.",
+        "correspondence": {
+          "conclusion": "The whole closed interval admits a bijection to the subsets of a finite set that preserves and reflects the order.",
+          "correspondence": "A Lean proof affirms the forward implication, and a disproof yields a comparable pair with a magic word and a non-Boolean interval. The author's conditional preference about proof method appears in both manuscript languages.",
+          "definitions": "The ordered product retains the selected positions. Strong Bruhat order is the subword relation for a reduced word of the upper element, using deletion to reduce a retained word when necessary.",
+          "hypotheses": "The endpoints are Bruhat-comparable and some reduced expression of the upper endpoint has exactly one mask evaluating to the lower endpoint.",
+          "reviewer": "site-review-7PFVraR2YZKLMXTa15gUvkuW021JL0r1VFG3UXhfKBs",
+          "scope": "The binders admit arbitrary Coxeter matrices in Type, including systems of infinite rank and groups of infinite order. For arbitrary ambient sizes, the support of a chosen reduced word generates a standard parabolic subgroup of finite rank with an at most countable presentation by words. It has a presentation in Type and carries the same entire interval and all mask equalities for the chosen word.",
+          "source_statement": "Remark 3.4 asks whether Corollary 3.2 is true for Coxeter groups. Definitions 2.2 and 2.3 specify the positional product and its unique realization at the lower endpoint."
+        },
+        "dependencies": "Source dependencies are Elek's Definitions 2.2–2.3, §1.1 and the Corollary 3.2 / Remark 3.4 pair. Mathematical equivalence uses the Bruhat subword criterion, the deletion condition and the standard parabolic subgroup theorem. The Lean inspection is static.",
+        "domains": "Coxeter systems may have infinite rank or infinite group order. Endpoints range over W, the word and its masks are finite lists, and the Boolean lattice uses Fin n with n a natural number.",
+        "evidence": {
+          "audit_sha256": "c1923bd4c460ea6ea0fd9aca1f70f25465bf95cd48d1b96180ee62db1ec26de5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b0adc928c7fd38b780efa6979139261e197d874100c3bb95eea423978d6cd26d"
+        },
+        "nonvacuity": "In a rank-one system the identity-to-simple-reflection pair satisfies comparability and has a magic word of length one. Thus the hypotheses already hold for a pair with distinct endpoints.",
+        "preparer": "site-publication-ec17300359d077de6445b7d42bb766033d55524c",
+        "reviewer": "site-review-7PFVraR2YZKLMXTa15gUvkuW021JL0r1VFG3UXhfKBs",
+        "source_sha256": "ba66909d71ebe07073626cfe21407d901652436b9724044f2b32d0f4d4f5eed4",
+        "target_digest": "5c9310f3d93062d6fd100c65a6bdcea15d1018b24eb34b82b0da2f74b2aced92"
+      },
       "source": {
         "authors": [
           "Balázs Elek"
@@ -34,7 +58,7 @@
         "revision": "ec17300359d077de6445b7d42bb766033d55524c",
         "sha256": "ba66909d71ebe07073626cfe21407d901652436b9724044f2b32d0f4d4f5eed4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c9310f3d93062d6fd100c65a6bdcea15d1018b24eb34b82b0da2f74b2aced92"
     }
   }
